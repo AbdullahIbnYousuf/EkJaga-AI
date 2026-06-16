@@ -1,0 +1,1 @@
+-- WP-03 will add deterministic demo seed data after the schema exists.
