@@ -1,10 +1,12 @@
 import { MessageCircle, Mic, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 
+import { ChannelBadge, RaisedButton, StatusPill } from "@/components/ui";
+
 export function PublicHome() {
   return (
     <main className="public-page">
-      <section className="hero-panel" aria-labelledby="home-title">
+      <section className="hero-panel surface-raised-lg" aria-labelledby="home-title">
         <div className="hero-copy">
           <p className="eyebrow">Hosted communication MVP</p>
           <h1 id="home-title">EkJaga AI</h1>
@@ -13,27 +15,25 @@ export function PublicHome() {
             Messenger conversations, with AI assistance and human control.
           </p>
           <div className="hero-actions" aria-label="Primary actions">
-            <Link className="raised-button" to="/chat">
-              <MessageCircle aria-hidden="true" size={18} />
-              Start chat
-            </Link>
-            <Link className="secondary-button" to="/voice">
-              <Mic aria-hidden="true" size={18} />
-              Talk by voice
-            </Link>
+            <RaisedButton asChild icon={<MessageCircle aria-hidden="true" size={18} />}>
+              <Link to="/chat">Start chat</Link>
+            </RaisedButton>
+            <RaisedButton asChild variant="secondary" icon={<Mic aria-hidden="true" size={18} />}>
+              <Link to="/voice">Talk by voice</Link>
+            </RaisedButton>
           </div>
         </div>
-        <div className="voice-preview" aria-label="Voice support preview">
-          <div className="voice-orb">
+        <div className="voice-preview surface-raised" aria-label="Voice support preview">
+          <div className="voice-orb surface-inset-deep">
             <Mic aria-hidden="true" size={42} />
           </div>
           <p>Bangla voice, safe AI, and human takeover stay traceable.</p>
           <div className="status-row">
-            <span className="status-pill">
-              <ShieldCheck aria-hidden="true" size={14} />
+            <StatusPill tone="success" icon={<ShieldCheck aria-hidden="true" size={14} />}>
               Server-side secrets
-            </span>
-            <span className="status-pill">Hosted on Vercel</span>
+            </StatusPill>
+            <ChannelBadge channel="website" />
+            <StatusPill>Hosted on Vercel</StatusPill>
           </div>
         </div>
       </section>

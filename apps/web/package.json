@@ -13,6 +13,8 @@
   "dependencies": {
     "@ekjaga/database-types": "workspace:*",
     "@ekjaga/shared": "workspace:*",
+    "@radix-ui/react-dialog": "latest",
+    "@radix-ui/react-slot": "latest",
     "@supabase/supabase-js": "latest",
     "@tanstack/react-query": "latest",
     "lucide-react": "latest",
